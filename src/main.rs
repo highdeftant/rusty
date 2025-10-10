@@ -1,15 +1,25 @@
 use std::fs;
 use std::env;
+use std::io;
 
-fn main() {
-    let dirs = fs::read_dir("/home/gh0st/Downloads").unwrap();
+fn main() -> io::Result<()> {
 
     let args: Vec<String> = env::args().collect();
+    let entries = fs::read_dir("/home/gh0st/Downloads"); // Result<DirEntry, e>
+    let mut filenames: Vec<String> = Vec::new();
 
-    for path in dirs {
-        match arg {
-
+    for entry in entries? {
+        let file = entry?;
+        let conversion = file.file_name().into_string(); //converts OsString > String
+        if let Ok(conversion) = conversion { //if conversion is success, push to vec
+            filenames.push(conversion);
         }
-        println!("Path: {}", path.unwrap().path().display());
     }
+    match_args(&args[0], &filenames);
+    Ok(())
+
+}
+#[allow(unused)]
+fn match_args(file: &String, list: &Vec<String>) {
+    println!( "{}", list[3])
 }
