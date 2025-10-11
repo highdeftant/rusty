@@ -8,6 +8,7 @@ fn main() -> io::Result<()> {
     let entries = fs::read_dir("/home/gh0st/Downloads"); // Result<DirEntry, e>
     let mut filenames: Vec<String> = Vec::new();
 
+    // Converter for entries in read_dir()
     for entry in entries? {
         let file = entry?;
         let conversion = file.file_name().into_string(); //converts OsString > String
@@ -15,11 +16,16 @@ fn main() -> io::Result<()> {
             filenames.push(conversion);
         }
     }
-    match_args(&args[0], &filenames);
-    Ok(())
 
+    match_args(&args[1], &filenames);
+    Ok(())
 }
-#[allow(unused)]
-fn match_args(file: &String, list: &Vec<String>) {
-    println!( "{}", list[3])
+
+fn match_args(search: &String, list: &Vec<String>) {
+
+    for item in list {
+        if search == item {
+            println!("File Found: {}", item);
+        }
+    }
 }
